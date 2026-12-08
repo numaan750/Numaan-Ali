@@ -321,7 +321,7 @@ export const portfolio = {
     locale: "en_US",
     /** Brand assets inside /public. */
     logo: "/images/branding/logo.svg",
-    favicon: "/images/branding/favicon.svg",
+    favicon: "/images/branding/logo.svg",
   },
 
   seo: {
