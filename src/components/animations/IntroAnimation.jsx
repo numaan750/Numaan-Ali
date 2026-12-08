@@ -17,6 +17,7 @@ import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 const STEP_KEYS = ["interface", "fonts", "engine", "scene"];
 const SKIP_KEYS = new Set(["Escape", " ", "ArrowDown", "PageDown", "End"]);
 const PROGRESS_FILL_MS = 700;
+const HERO_ENTRANCE_MS = 2400;
 
 /**
  * Cinematic opening overlay. Progress reflects real milestones (hydration,
@@ -52,10 +53,10 @@ export default function IntroAnimation({ content, brandName }) {
 
     let cancelled = false;
     let ended = false;
-    let handedOver = false;
     let timeline = null;
     let checkTimer = 0;
     let playTimer = 0;
+    let resumeTimer = 0;
 
     stop();
     sceneSignals.heroReveal = 0;
@@ -65,12 +66,6 @@ export default function IntroAnimation({ content, brandName }) {
       if (!cancelled) setStep("fonts", "done");
     });
 
-    const handOver = () => {
-      if (handedOver) return;
-      handedOver = true;
-      setExperienceState({ introPhase: "reveal" });
-    };
-
     const finishUp = () => {
       if (ended) return;
       ended = true;
@@ -79,12 +74,18 @@ export default function IntroAnimation({ content, brandName }) {
       if ("scrollRestoration" in window.history && window.__introScrollRestoration) {
         window.history.scrollRestoration = window.__introScrollRestoration;
       }
-      sceneSignals.paused = false;
+      html.classList.remove("webgl-on");
       start();
-      gsap.to(sceneSignals, { heroReveal: 1, duration: 2.4, ease: "power3.out", overwrite: true });
       html.classList.add("intro-done");
-      setExperienceState({ introPhase: "done" });
+      setExperienceState({ introPhase: "reveal" });
       setFinished(true);
+      resumeTimer = window.setTimeout(() => {
+        resumeTimer = 0;
+        sceneSignals.paused = false;
+        if (getExperienceState().webgl === "ready") html.classList.add("webgl-on");
+        setExperienceState({ introPhase: "done" });
+        gsap.to(sceneSignals, { heroReveal: 1, duration: 2.4, ease: "power3.out", overwrite: true });
+      }, HERO_ENTRANCE_MS);
       if (hadFocus) document.getElementById("main")?.focus({ preventScroll: true });
     };
 
@@ -107,7 +108,6 @@ export default function IntroAnimation({ content, brandName }) {
         .to(seedRef.current, { scale: 1.12, duration: 0.7, ease: "power2.inOut" }, "<")
         .to([copyRef.current, footerRef.current], { opacity: 0, duration: 0.45, ease: "power2.in" }, "+=0.3")
         .to(seedRef.current, { scale: revealScale, duration: 1.05, ease: "expo.in" }, "<")
-        .call(handOver)
         .to(rootRef.current, { opacity: 0, duration: 0.65, ease: "power2.out" });
     };
 
@@ -157,7 +157,6 @@ export default function IntroAnimation({ content, brandName }) {
       timeline?.kill();
       timeline = null;
       sceneSignals.paused = true;
-      handOver();
       gsap.to(rootRef.current, { opacity: 0, duration: 0.35, ease: "power2.out", onComplete: finishUp });
     };
     skipRef.current = skip;
@@ -175,6 +174,7 @@ export default function IntroAnimation({ content, brandName }) {
       unsubscribe();
       clearTimeout(checkTimer);
       clearTimeout(playTimer);
+      clearTimeout(resumeTimer);
       timeline?.kill();
       sceneSignals.paused = false;
       window.removeEventListener("wheel", onInput);
