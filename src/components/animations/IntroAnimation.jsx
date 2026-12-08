@@ -16,6 +16,7 @@ import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
 const STEP_KEYS = ["interface", "fonts", "engine", "scene"];
 const SKIP_KEYS = new Set(["Escape", " ", "ArrowDown", "PageDown", "End"]);
+const PROGRESS_FILL_MS = 700;
 
 /**
  * Cinematic opening overlay. Progress reflects real milestones (hydration,
@@ -54,6 +55,7 @@ export default function IntroAnimation({ content, brandName }) {
     let handedOver = false;
     let timeline = null;
     let checkTimer = 0;
+    let playTimer = 0;
 
     stop();
     sceneSignals.heroReveal = 0;
@@ -66,19 +68,20 @@ export default function IntroAnimation({ content, brandName }) {
     const handOver = () => {
       if (handedOver) return;
       handedOver = true;
-      html.classList.remove("intro-active");
-      if ("scrollRestoration" in window.history && window.__introScrollRestoration) {
-        window.history.scrollRestoration = window.__introScrollRestoration;
-      }
-      start();
       setExperienceState({ introPhase: "reveal" });
-      gsap.to(sceneSignals, { heroReveal: 1, duration: 2.4, ease: "power3.out", overwrite: true });
     };
 
     const finishUp = () => {
       if (ended) return;
       ended = true;
       const hadFocus = rootRef.current?.contains(document.activeElement);
+      html.classList.remove("intro-active");
+      if ("scrollRestoration" in window.history && window.__introScrollRestoration) {
+        window.history.scrollRestoration = window.__introScrollRestoration;
+      }
+      sceneSignals.paused = false;
+      start();
+      gsap.to(sceneSignals, { heroReveal: 1, duration: 2.4, ease: "power3.out", overwrite: true });
       html.classList.add("intro-done");
       setExperienceState({ introPhase: "done" });
       setFinished(true);
@@ -87,8 +90,10 @@ export default function IntroAnimation({ content, brandName }) {
 
     const play = () => {
       if (timeline || ended) return;
-      unsubscribe();
-      clearTimeout(checkTimer);
+      sceneSignals.paused = true;
+      const bounds = seedRef.current.getBoundingClientRect();
+      const seedSize = Math.max(1, Math.min(bounds.width, bounds.height));
+      const revealScale = (Math.hypot(window.innerWidth, window.innerHeight) / seedSize) * 1.12;
       timeline = gsap.timeline({ onComplete: finishUp });
       timeline
         .to(lineARef.current, { yPercent: -100, opacity: 0, duration: 0.5, ease: "power3.in" })
@@ -101,9 +106,25 @@ export default function IntroAnimation({ content, brandName }) {
         .call(() => geoRef.current?.setAttribute("data-sweep", "true"), null, "<")
         .to(seedRef.current, { scale: 1.12, duration: 0.7, ease: "power2.inOut" }, "<")
         .to([copyRef.current, footerRef.current], { opacity: 0, duration: 0.45, ease: "power2.in" }, "+=0.3")
-        .to(seedRef.current, { scale: 9, opacity: 0, duration: 1.05, ease: "expo.in" }, "<")
-        .call(handOver, null, "-=0.4")
-        .to(rootRef.current, { opacity: 0, duration: 0.65, ease: "power2.out" }, "-=0.32");
+        .to(seedRef.current, { scale: revealScale, duration: 1.05, ease: "expo.in" }, "<")
+        .call(handOver)
+        .to(rootRef.current, { opacity: 0, duration: 0.65, ease: "power2.out" });
+    };
+
+    const queuePlay = (skipPending = false) => {
+      if (playTimer || timeline || ended) return;
+      unsubscribe();
+      clearTimeout(checkTimer);
+      if (skipPending) {
+        const current = getExperienceState().steps;
+        STEP_KEYS.forEach((key) => {
+          if (current[key] === "pending") setStep(key, "skipped");
+        });
+      }
+      playTimer = window.setTimeout(() => {
+        playTimer = 0;
+        play();
+      }, PROGRESS_FILL_MS);
     };
 
     const evaluate = () => {
@@ -112,8 +133,12 @@ export default function IntroAnimation({ content, brandName }) {
       const { minDuration, maxWait } = motionConfig.intro;
       const current = getExperienceState().steps;
       const ready = STEP_KEYS.every((key) => current[key] !== "pending");
-      if (elapsed >= minDuration && (ready || elapsed >= maxWait)) {
-        play();
+      if (elapsed >= minDuration && ready) {
+        queuePlay();
+        return;
+      }
+      if (elapsed >= maxWait) {
+        queuePlay(true);
         return;
       }
       const nextCheck = elapsed < minDuration ? minDuration : maxWait;
@@ -127,8 +152,11 @@ export default function IntroAnimation({ content, brandName }) {
       if (ended) return;
       unsubscribe();
       clearTimeout(checkTimer);
+      clearTimeout(playTimer);
+      playTimer = 0;
       timeline?.kill();
       timeline = null;
+      sceneSignals.paused = true;
       handOver();
       gsap.to(rootRef.current, { opacity: 0, duration: 0.35, ease: "power2.out", onComplete: finishUp });
     };
@@ -146,7 +174,9 @@ export default function IntroAnimation({ content, brandName }) {
       cancelled = true;
       unsubscribe();
       clearTimeout(checkTimer);
+      clearTimeout(playTimer);
       timeline?.kill();
+      sceneSignals.paused = false;
       window.removeEventListener("wheel", onInput);
       window.removeEventListener("touchmove", onInput);
       window.removeEventListener("keydown", onInput);
