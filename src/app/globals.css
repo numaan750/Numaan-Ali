@@ -1271,6 +1271,12 @@ html.intro-active .nav-shell {
   }
 }
 
+@media (max-width: 63.99rem) and (orientation: portrait) {
+  .hero-anchor {
+    display: none;
+  }
+}
+
 .scroll-cue {
   display: inline-flex;
   align-items: center;
@@ -1460,13 +1466,13 @@ html.intro-active .nav-shell {
 
 /* ══════════════════════════ PROJECTS ══════════════════════════ */
 .project-card {
-  position: relative;
+  position: sticky;
+  top: calc(var(--nav-h) + 1.25rem + var(--stack-i, 0) * 0.85rem);
 }
 
-@media (min-width: 64rem) and (min-height: 43.75rem) {
+@media (max-width: 63.99rem) {
   .project-card {
-    position: sticky;
-    top: calc(var(--nav-h) + 1.25rem + var(--stack-i, 0) * 0.85rem);
+    top: calc(var(--nav-h) - 1rem + var(--stack-i, 0) * 0.85rem);
   }
 }
 
