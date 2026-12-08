@@ -80,15 +80,14 @@ The included SVGs are placeholder illustrations. Replace them with real screensh
 
 The form validates on the client and again on the server (one shared Zod schema), and only reports success when the email provider confirms delivery. Spam protection: honeypot field, minimum fill time, same-origin check, payload size limit and a best-effort rate limit (5 messages / 10 minutes per IP and server instance).
 
-Delivery uses [Resend](https://resend.com) through its REST API (no SDK). Copy `.env.example` to `.env.local` and set:
+Delivery uses [Nodemailer](https://nodemailer.com/) with Gmail SMTP. Copy `.env.example` to `.env.local` and set:
 
 ```bash
-RESEND_API_KEY=re_...
-CONTACT_TO_EMAIL=you@your-domain.com
-CONTACT_FROM_EMAIL="Portfolio <hello@your-domain.com>"   # a domain verified in Resend
+EMAIL=you@gmail.com
+APP_PASSWORD=your_16_character_google_app_password
 ```
 
-Until all three are set, the form shows an honest notice ("Online delivery isn't set up yet…") with your email address, the submit button is disabled, and the API answers `503 not_configured`. In development an extra note names the missing variables. Restart `npm run dev` (or redeploy) after changing them.
+Create the app password in your Google Account after enabling 2-Step Verification. Use the same Gmail address for `EMAIL`; submissions are delivered to that inbox, and replying to a notification replies to the person who submitted the form. Never use your regular Gmail password or commit `.env.local`. Until both values are set, the form shows an honest setup notice and the API answers `503 not_configured`. Restart `npm run dev` (or redeploy) after changing them.
 
 ---
 

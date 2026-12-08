@@ -106,7 +106,7 @@ export default function ContactForm({ id, form, email, configured, showSetupHint
 
   if (status.state === "success") {
     return (
-      <div id={id} className="surface flex min-h-112 flex-col items-start justify-center gap-5 p-6 sm:p-10" role="status">
+      <div id={id} className="surface flex min-h-112 flex-col items-center justify-center gap-5 p-6 text-center sm:p-10" role="status">
         <CircleCheck aria-hidden="true" className="h-10 w-10 text-success" strokeWidth={1.5} />
         <h3 ref={successRef} tabIndex={-1} className="font-display text-3xl font-medium tracking-tight">
           {form.success.title}
@@ -201,8 +201,7 @@ export default function ContactForm({ id, form, email, configured, showSetupHint
               </p>
               {showSetupHint ? (
                 <p className="font-mono text-xs text-fg-3">
-                  Dev note: set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL (see .env.example) to enable
-                  delivery.
+                  Dev note: set EMAIL and APP_PASSWORD in .env.local (see .env.example) to enable delivery.
                 </p>
               ) : null}
             </div>

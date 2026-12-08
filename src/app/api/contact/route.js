@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { portfolio } from "@/data/portfolio";
 import { HONEYPOT_FIELD, MIN_FILL_TIME_MS, createContactSchema } from "@/lib/validations";
 import { getContactConfig } from "@/lib/server-utils";
@@ -85,28 +86,63 @@ export async function POST(request) {
   if (!config.configured) return reply({ error: "not_configured" }, 503);
 
   const { name, email, projectType, message } = parsed.data;
-  const subject = `${form.emailSubject} — ${projectType} — ${name}`;
-  const text = [`Name: ${name}`, `Email: ${email}`, `Project type: ${projectType}`, "", message].join("\n");
+  const subject = `${form.emailSubject} - ${projectType}`;
+  const receivedAt = new Date().toISOString();
+  const text = [
+    `NEW WEBSITE ENQUIRY`,
+    `${portfolio.site.brandName} portfolio contact form`,
+    "",
+    "CONTACT DETAILS",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Project type: ${projectType}`,
+    `Received: ${receivedAt}`,
+    "",
+    "MESSAGE",
+    message,
+    "",
+    "Reply directly to this email to respond to the sender.",
+  ].join("\n");
   const html = `
-    <div style="font-family:system-ui,sans-serif;line-height:1.6;color:#0d111a">
-      <p><strong>Name:</strong> ${escapeHtml(name)}<br/>
-      <strong>Email:</strong> ${escapeHtml(email)}<br/>
-      <strong>Project type:</strong> ${escapeHtml(projectType)}</p>
-      <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
+    <div style="margin:0;background:#f3f4f6;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#172033;line-height:1.6">
+      <div style="max-width:640px;margin:0 auto;overflow:hidden;border:1px solid #e5e7eb;border-radius:16px;background:#ffffff">
+        <div style="padding:28px 32px;background:#111827;color:#ffffff">
+          <p style="margin:0 0 8px;color:#a5b4fc;font-size:12px;font-weight:700;letter-spacing:1.5px">NEW WEBSITE ENQUIRY</p>
+          <h1 style="margin:0;font-size:24px;line-height:1.3">${escapeHtml(portfolio.site.brandName)} portfolio</h1>
+          <p style="margin:8px 0 0;color:#d1d5db">A visitor submitted the contact form on your website.</p>
+        </div>
+        <div style="padding:28px 32px">
+          <h2 style="margin:0 0 16px;font-size:16px">Contact details</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:14px">
+            <tr><td style="padding:8px 12px 8px 0;color:#6b7280">Name</td><td style="padding:8px 0;font-weight:600">${escapeHtml(name)}</td></tr>
+            <tr><td style="padding:8px 12px 8px 0;color:#6b7280">Email</td><td style="padding:8px 0"><a href="mailto:${escapeHtml(email)}" style="color:#4338ca">${escapeHtml(email)}</a></td></tr>
+            <tr><td style="padding:8px 12px 8px 0;color:#6b7280">Project type</td><td style="padding:8px 0">${escapeHtml(projectType)}</td></tr>
+            <tr><td style="padding:8px 12px 8px 0;color:#6b7280">Received (UTC)</td><td style="padding:8px 0">${receivedAt}</td></tr>
+          </table>
+          <h2 style="margin:28px 0 12px;font-size:16px">Message</h2>
+          <div style="padding:16px;border:1px solid #e5e7eb;border-radius:10px;background:#f9fafb;white-space:pre-wrap;font-size:14px">${escapeHtml(message)}</div>
+          <p style="margin:24px 0 0;color:#4b5563;font-size:13px">You can reply directly to this email to respond to the sender.</p>
+        </div>
+        <div style="padding:16px 32px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:12px">Automatically sent from the ${escapeHtml(portfolio.site.brandName)} portfolio contact form.</div>
+      </div>
     </div>`;
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: config.from, to: [config.to], reply_to: email, subject, text, html }),
-      signal: AbortSignal.timeout(10_000),
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: config.email, pass: config.appPassword.replace(/\s+/g, "") },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 10_000,
     });
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      console.error("[contact] Resend rejected the message:", response.status, detail.slice(0, 300));
-      return reply({ error: "delivery_failed" }, 502);
-    }
+    await transporter.sendMail({
+      from: { name: `${portfolio.site.brandName} Portfolio`, address: config.email },
+      to: config.email,
+      replyTo: email,
+      subject,
+      text,
+      html,
+    });
   } catch (error) {
     console.error("[contact] Delivery failed:", error);
     return reply({ error: "delivery_failed" }, 502);
