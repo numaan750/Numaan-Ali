@@ -4,9 +4,9 @@
   "private": true,
   "description": "Cinematic 3D full stack developer portfolio built with Next.js, JavaScript, Tailwind CSS, Three.js, React Three Fiber and GSAP.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node init && next dev",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "lint": "eslint .",
     "check:js": "node scripts/check-js-only.mjs",
     "verify": "npm run check:js && npm run lint && npm run build"
