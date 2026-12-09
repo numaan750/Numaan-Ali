@@ -26,10 +26,10 @@ export function isExternalUrl(href) {
   return typeof href === "string" && /^https?:\/\//i.test(href);
 }
 
-/** Section hashes work from every route: "#about" → "/#about". */
+/** Section links stay on the root route: "#about" → "/". */
 export function toSiteHref(href) {
   if (typeof href !== "string" || href.length === 0) return "/";
-  return href.startsWith("#") ? `/${href}` : href;
+  return href.startsWith("#") ? "/" : href;
 }
 
 /** "01", "02" … */

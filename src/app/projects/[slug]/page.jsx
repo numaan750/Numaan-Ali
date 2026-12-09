@@ -55,8 +55,10 @@ export default async function ProjectPage({ params }) {
 
             <HeroEntrance waitForIntro={false} className="container-x relative">
               <Link
-                href="/#projects"
+                href="/"
+                prefetch={true}
                 className="group flex w-fit items-center gap-2 text-sm text-fg-2 transition-colors hover:text-fg"
+                data-scroll-section="projects"
                 data-hero="eyebrow"
                 data-hero-reveal=""
               >
@@ -239,6 +241,7 @@ export default async function ProjectPage({ params }) {
             <nav className="border-t border-line" aria-label={labels.nextLabel}>
               <Link
                 href={getProjectHref(next.slug)}
+                prefetch={true}
                 className="group container-x flex flex-col gap-4 py-[clamp(4rem,10vw,8rem)] md:flex-row md:items-end md:justify-between"
                 data-cursor="view"
               >

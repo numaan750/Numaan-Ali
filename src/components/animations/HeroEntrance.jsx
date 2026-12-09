@@ -19,6 +19,10 @@ export default function HeroEntrance({ children, className, waitForIntro = true,
 
   useGSAP(
     () => {
+      if (!waitForIntro) {
+        document.documentElement.classList.remove("js-anim");
+        return;
+      }
       if (!ready || playedRef.current) return;
       playedRef.current = true;
       const html = document.documentElement;

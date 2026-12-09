@@ -178,6 +178,7 @@ export default function MobileMenu({
               <Link
                 href={item.href}
                 className="mobile-link"
+                data-scroll-section={item.id}
                 aria-current={currentId === item.id ? "true" : undefined}
                 onClick={onClose}
               >
@@ -197,7 +198,12 @@ export default function MobileMenu({
 
       <div className="relative mt-10 flex flex-col gap-6">
         <div data-menu-fade>
-          <Link href={cta.href} className="btn btn-primary w-full justify-between" onClick={onClose}>
+          <Link
+            href={cta.href}
+            className="btn btn-primary w-full justify-between"
+            data-scroll-section={cta.sectionId || undefined}
+            onClick={onClose}
+          >
             <span className="btn-label">{cta.label}</span>
             <span className="btn-icon" aria-hidden="true">
               <ArrowUpRight strokeWidth={1.75} />

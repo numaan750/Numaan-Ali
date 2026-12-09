@@ -77,8 +77,8 @@ export function SmoothScrollProvider({ children }) {
     [reducedMotion],
   );
 
-  /* In-page anchors ("#about", or "/#about" while on the home page) scroll
-     smoothly with the correct nav offset and move focus to the section. */
+  /* Section links scroll smoothly without adding a hash to the address bar.
+     From another route, the section id is preserved for the home page mount. */
   useEffect(() => {
     const onClick = (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
@@ -87,12 +87,20 @@ export function SmoothScrollProvider({ children }) {
       if (!anchor || anchor.target === "_blank") return;
 
       const href = anchor.getAttribute("href");
-      let hash = null;
-      if (href.startsWith("#")) hash = href;
-      else if (href.startsWith("/#") && window.location.pathname === "/") hash = href.slice(1);
-      if (!hash || hash.length < 2) return;
+      const sectionId =
+        anchor.dataset.scrollSection ||
+        (href?.startsWith("#") && href.length > 1
+          ? decodeURIComponent(href.slice(1))
+          : href?.startsWith("/#") && href.length > 2
+            ? decodeURIComponent(href.slice(2))
+            : null);
+      if (!sectionId) return;
 
-      const section = document.getElementById(decodeURIComponent(hash.slice(1)));
+      const section = document.getElementById(sectionId);
+      if (window.location.pathname !== "/") {
+        sessionStorage.setItem("portfolio-scroll-section", sectionId);
+        return;
+      }
       if (!section) return;
 
       event.preventDefault();
@@ -105,11 +113,38 @@ export function SmoothScrollProvider({ children }) {
           section.focus({ preventScroll: true });
         },
       });
-      if (window.location.hash !== hash) window.history.replaceState(window.history.state, "", hash);
     };
 
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
+  }, [api]);
+
+  useEffect(() => {
+    if (window.location.pathname !== "/") return undefined;
+
+    const legacyHash = window.location.hash;
+    const sectionId =
+      sessionStorage.getItem("portfolio-scroll-section") ||
+      (legacyHash.length > 1 ? decodeURIComponent(legacyHash.slice(1)) : null);
+    sessionStorage.removeItem("portfolio-scroll-section");
+    if (!sectionId) return undefined;
+
+    if (legacyHash) {
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+    }
+
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      api.start();
+      api.scrollTo(section, {
+        onComplete: () => {
+          if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+          section.focus({ preventScroll: true });
+        },
+      });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [api]);
 
   return <SmoothScrollContext.Provider value={api}>{children}</SmoothScrollContext.Provider>;

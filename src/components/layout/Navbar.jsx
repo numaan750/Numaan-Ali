@@ -86,7 +86,7 @@ export default function Navbar({ brand, links, cta, availability, labels, social
     <>
       <header ref={shellRef} className="nav-shell" data-compact="false">
         <nav className="nav-bar" aria-label={labels.primaryNavLabel} data-nav-bar>
-          <Link href={isHome ? "/#home" : "/"} className="nav-brand">
+          <Link href="/" prefetch={true} className="nav-brand" data-scroll-section="home">
             <GeoMark />
             <span className="truncate font-display text-[0.95rem] font-medium tracking-tight">{brand.name}</span>
           </Link>
@@ -100,6 +100,7 @@ export default function Navbar({ brand, links, cta, availability, labels, social
                     href={item.href}
                     className="nav-link"
                     data-nav-id={item.id}
+                    data-scroll-section={item.id}
                     aria-current={current === item.id ? "true" : undefined}
                   >
                     <span className="nav-link-roll">
@@ -121,7 +122,11 @@ export default function Navbar({ brand, links, cta, availability, labels, social
             </span>
             <div className="hidden sm:block">
               <MagneticButton>
-                <Link href={toSiteHref(cta.href)} className="btn btn-primary btn-compact">
+                <Link
+                  href={toSiteHref(cta.href)}
+                  className="btn btn-primary btn-compact"
+                  data-scroll-section={cta.href.startsWith("#") ? cta.href.slice(1) : undefined}
+                >
                   <span className="btn-label" data-magnetic-label>
                     {cta.label}
                   </span>
@@ -156,7 +161,11 @@ export default function Navbar({ brand, links, cta, availability, labels, social
         onClose={() => setMenuOpen(false)}
         items={items}
         currentId={current}
-        cta={{ label: cta.label, href: toSiteHref(cta.href) }}
+        cta={{
+          label: cta.label,
+          href: toSiteHref(cta.href),
+          sectionId: cta.href.startsWith("#") ? cta.href.slice(1) : null,
+        }}
         availability={availability}
         socials={socials}
         email={email}

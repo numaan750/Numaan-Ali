@@ -33,7 +33,12 @@ export default function Footer() {
           </h2>
           <div>
             <MagneticButton>
-              <Link href={toSiteHref(navbar.cta.href)} className="btn btn-primary">
+              <Link
+                href={toSiteHref(navbar.cta.href)}
+                prefetch={true}
+                className="btn btn-primary"
+                data-scroll-section={navbar.cta.href.startsWith("#") ? navbar.cta.href.slice(1) : undefined}
+              >
                 <span className="btn-label" data-magnetic-label>
                   {navbar.cta.label}
                 </span>
@@ -66,7 +71,11 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5">
               {navigation.map((link) => (
                 <li key={link.href}>
-                  <Link href={toSiteHref(link.href)} className="link-underline text-fg-2 hover:text-fg">
+                  <Link
+                    href={toSiteHref(link.href)}
+                    className="link-underline text-fg-2 hover:text-fg"
+                    data-scroll-section={link.href.startsWith("#") ? link.href.slice(1) : undefined}
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -79,7 +88,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5">
               {projects.map((project) => (
                 <li key={project.slug}>
-                  <Link href={getProjectHref(project.slug)} className="link-underline text-fg-2 hover:text-fg">
+                  <Link href={getProjectHref(project.slug)} prefetch={true} className="link-underline text-fg-2 hover:text-fg">
                     {project.title}
                   </Link>
                 </li>

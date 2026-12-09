@@ -55,7 +55,20 @@ export default function Button({
     );
   }
 
-  if (href.startsWith("#") || href.startsWith("mailto:") || download) {
+  if (href.startsWith("#")) {
+    return (
+      <a
+        href="/"
+        data-scroll-section={href.slice(1)}
+        download={download ? "" : undefined}
+        {...shared}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  if (href.startsWith("mailto:") || download) {
     return (
       <a href={href} download={download ? "" : undefined} {...shared}>
         {content}

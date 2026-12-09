@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 import AppProviders from "@/components/providers/AppProviders";
 import Navbar from "@/components/layout/Navbar";
@@ -36,9 +37,9 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: getBootScript() }} />
       </head>
       <body>
-        <a href="#main" className="skip-link">
+        <Link href="/" className="skip-link" data-scroll-section="main">
           {ui.skipToContent}
-        </a>
+        </Link>
         <div className="atmosphere" aria-hidden="true" />
         <AppProviders cursorLabel={ui.cursorView}>
           <Navbar

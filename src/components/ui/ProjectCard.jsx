@@ -39,7 +39,7 @@ export default function ProjectCard({ project, index, total, labels }) {
               id={titleId}
               className="mt-6 font-display text-[clamp(1.9rem,1.2rem+2.6vw,3.6rem)] leading-[0.98] font-semibold tracking-[-0.035em] uppercase lg:mt-auto"
             >
-              <Link href={href} className="stretched-link">
+              <Link href={href} prefetch={true} className="stretched-link">
                 {project.title}
               </Link>
             </h3>
