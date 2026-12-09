@@ -127,6 +127,7 @@ const skills = [
  * @property {string}   role
  * @property {string}   description   Short summary used on cards and in metadata.
  * @property {string[]} overview      Paragraphs for the case-study page.
+ * @property {string}   video         Public MP4 path; leave empty to use the poster image.
  * @property {string}   image         Cover image path inside /public.
  * @property {string}   imageAlt
  * @property {{src: string, alt: string, caption?: string}[]} screenshots
@@ -150,6 +151,7 @@ const projects = [
       "AiFunStudio is an AI-powered platform for generating image and video content.",
       "My contribution included image and video generation features, subscription checkout, and workflows for allocating credits.",
     ],
+    video: "https://res.cloudinary.com/ipwopbc3/video/upload/v1796800135/Recording_2026-12-09_120516.mp4",
     image: "/images/projects/commerce-platform/cover.svg",
     imageAlt: "Illustrative placeholder for AiFunStudio; project screenshots will be added.",
     screenshots: [
@@ -181,6 +183,7 @@ const projects = [
       "RankOnPilot helps automate SEO and content workflows.",
       "The platform includes keyword research, automated blog generation, scheduled publishing, and webhook integrations.",
     ],
+    video: "https://res.cloudinary.com/ipwopbc3/video/upload/v1796800329/Recording_2026-12-09_120910.mp4",
     image: "/images/projects/analytics-dashboard/cover.svg",
     imageAlt: "Illustrative placeholder for RankOnPilot; project screenshots will be added.",
     screenshots: [
@@ -212,6 +215,7 @@ const projects = [
       "AI Soulmate Drawings creates personalized soulmate images and offers an interactive AI chat experience.",
       "My contribution involved AI image generation, interactive chat, and personalized digital experiences.",
     ],
+    video: "",
     image: "/images/projects/studio-website/cover.svg",
     imageAlt: "Illustrative placeholder for AI Soulmate Drawings; project screenshots will be added.",
     screenshots: [
@@ -243,6 +247,7 @@ const projects = [
       "Foreign Air Travel provides online travel booking and management services.",
       "The platform supports airline ticket reservations, group bookings, travel packages, and booking management.",
     ],
+    video: "",
     image: "/images/projects/collaboration-suite/cover.svg",
     imageAlt: "Illustrative placeholder for Foreign Air Travel; project screenshots will be added.",
     screenshots: [

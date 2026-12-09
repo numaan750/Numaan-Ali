@@ -1543,6 +1543,46 @@ html.intro-active .nav-shell {
   transition: transform 0.9s var(--ease-out);
 }
 
+.project-feature-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 16 / 9;
+  background: #0a0d14;
+  object-fit: contain;
+}
+
+.project-preview-marquee {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.project-preview-track,
+.project-preview-group {
+  display: flex;
+  width: max-content;
+}
+
+.project-preview-track {
+  animation: project-preview-scroll 36s linear infinite;
+}
+
+.project-preview-group {
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.project-preview-item {
+  flex: 0 0 clamp(20rem, 44vw, 46rem);
+}
+
+@keyframes project-preview-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (min-width: 64rem) {
   .project-media-tilt {
     transform: rotateY(-7deg) rotateX(4deg);
@@ -2051,8 +2091,10 @@ html.has-custom-cursor [contenteditable="true"] {
   }
 
   .about-stack,
-  .project-media-tilt {
+  .project-media-tilt,
+  .project-preview-track {
     transform: none !important;
+    animation: none !important;
   }
 }
 

@@ -136,15 +136,31 @@ export default async function ProjectPage({ params }) {
             <ScrollReveal y={60}>
               <div className="perspective-[1600px]">
                 <BrowserFrame url={host} className="origin-top">
-                  <div className="relative aspect-16/10">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      preload
-                      sizes="(min-width: 1440px) 82rem, 94vw"
-                      className="object-cover"
-                    />
+                  <div className={project.video ? "relative" : "relative aspect-16/10"}>
+                    {project.video ? (
+                      <video
+                        src={project.video}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        poster={project.image}
+                        aria-label={`${project.title} project video`}
+                        className="project-feature-video"
+                      >
+                        Your browser does not support video playback.
+                      </video>
+                    ) : (
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        preload
+                        sizes="(min-width: 1440px) 82rem, 94vw"
+                        className="object-cover"
+                      />
+                    )}
                   </div>
                 </BrowserFrame>
               </div>
@@ -196,18 +212,30 @@ export default async function ProjectPage({ params }) {
                 <h2 id="screens-title" className="type-mono text-accent-2">
                   {labels.screenshotsLabel}
                 </h2>
-                <ScrollReveal className="mt-8 grid gap-6 md:grid-cols-2" y={50} stagger={0.12}>
-                  {project.screenshots.map((shot) => (
-                    <figure key={shot.src} className="flex flex-col gap-4">
-                      <BrowserFrame url={host}>
-                        <div className="relative aspect-16/10">
-                          <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 768px) 46vw, 94vw" className="object-cover" />
-                        </div>
-                      </BrowserFrame>
-                      {shot.caption ? <figcaption className="text-sm text-fg-2">{shot.caption}</figcaption> : null}
-                    </figure>
+              </div>
+              <div className="project-preview-marquee mt-8" role="region" aria-label={labels.screenshotsLabel}>
+                <div className="project-preview-track">
+                  {[0, 1].map((copyIndex) => (
+                    <div className="project-preview-group" key={copyIndex} aria-hidden={copyIndex === 1}>
+                      {project.screenshots.map((shot) => (
+                        <figure className="project-preview-item flex flex-col gap-4" key={`${copyIndex}-${shot.src}`}>
+                          <BrowserFrame url={host}>
+                            <div className="relative aspect-16/10">
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt}
+                                fill
+                                sizes="(min-width: 768px) 46vw, 82vw"
+                                className="object-cover"
+                              />
+                            </div>
+                          </BrowserFrame>
+                          {shot.caption ? <figcaption className="text-sm text-fg-2">{shot.caption}</figcaption> : null}
+                        </figure>
+                      ))}
+                    </div>
                   ))}
-                </ScrollReveal>
+                </div>
               </div>
             </section>
           ) : null}
