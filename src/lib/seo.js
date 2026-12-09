@@ -130,7 +130,7 @@ export function projectJsonLd(project) {
     headline: project.title,
     description: project.description,
     genre: project.category,
-    dateCreated: project.year,
+    ...(hasText(project.year) ? { dateCreated: project.year } : {}),
     url: absoluteUrl(getProjectHref(project.slug)),
     image: absoluteUrl(project.image),
     keywords: project.technologies.join(", "),

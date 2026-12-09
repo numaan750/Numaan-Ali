@@ -114,10 +114,12 @@ export default async function ProjectPage({ params }) {
                   <dt className="type-mono text-fg-3">{labels.roleLabel}</dt>
                   <dd className="mt-2 text-fg">{project.role}</dd>
                 </div>
-                <div>
-                  <dt className="type-mono text-fg-3">{labels.yearLabel}</dt>
-                  <dd className="mt-2 text-fg">{project.year}</dd>
-                </div>
+                {project.year ? (
+                  <div>
+                    <dt className="type-mono text-fg-3">{labels.yearLabel}</dt>
+                    <dd className="mt-2 text-fg">{project.year}</dd>
+                  </div>
+                ) : null}
                 <div>
                   <dt className="type-mono text-fg-3">{labels.categoryLabel}</dt>
                   <dd className="mt-2 text-fg">{project.category}</dd>

@@ -61,6 +61,16 @@ export default function Contact({ formConfigured }) {
                 </dd>
               </div>
             ) : null}
+            {contact.phone ? (
+              <div className="border-t border-line pt-6">
+                <dt className="type-mono text-fg-3">{contact.phoneLabel}</dt>
+                <dd className="mt-3 font-display text-xl text-fg sm:text-2xl">
+                  <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} className="link-underline">
+                    {contact.phone}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
             {contact.location ? (
               <div className="border-t border-line pt-6">
                 <dt className="type-mono text-fg-3">{contact.locationLabel}</dt>

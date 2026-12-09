@@ -19,20 +19,21 @@
  *  • Section ids (#home, #about, #skills, #projects, #experience, #process,
  *    #contact) are fixed in the components; keep `navigation` hrefs on them.
  *
- *  Everything below is SAMPLE CONTENT. Replace it before publishing —
- *  names, companies, projects and education are placeholders, not claims.
+ *  Portfolio copy and project details are based on Numaan's CV. Project
+ *  screenshots can be replaced with real captures when they are available.
  */
 
 /* ───────────────────────── Shared values ───────────────────────── */
 
 const person = {
-  name: "Numaan ALi",
+  name: "Numaan Ali",
   /** Two or three letters used for the monogram. */
   initials: "NA",
   role: "Full Stack Developer",
-  location: "Faisalabad, Pakistan",
-  /** IANA time zone used for the live clock in the footer, e.g. "Europe/Berlin". Use "" to hide it. */
-  timeZone: "UTC",
+  location: "Lahore, Pakistan",
+  phone: "+92 336 5370090",
+  /** IANA time zone used for the live clock in the footer. Use "" to hide it. */
+  timeZone: "Asia/Karachi",
   email: "alinumaan35@gmail.com",
 };
 
@@ -51,11 +52,14 @@ const availability = {
 
 /** @type {SkillCategory[]} */
 const skillCategories = [
-  { id: "frontend", label: "Frontend", description: "Interfaces that feel effortless to use." },
-  { id: "backend", label: "Backend", description: "APIs and services built to hold up." },
-  { id: "database", label: "Database", description: "Data modelled to grow with the product." },
-  { id: "tools", label: "Tools", description: "The workflow behind the work." },
-  { id: "creative", label: "3D & Animation", description: "Motion, depth and real-time graphics." },
+  { id: "frontend", label: "Frontend", description: "Responsive interfaces and application state." },
+  { id: "backend", label: "Backend & APIs", description: "Server-side features, APIs and authentication." },
+  { id: "databases", label: "Databases", description: "Application data storage and management." },
+  { id: "integrations", label: "Integrations", description: "AI services, payments and media workflows." },
+  { id: "delivery", label: "Tools, deployment & SEO", description: "Development, deployment and search tools." },
+  { id: "ecommerce", label: "E-commerce", description: "Online stores and e-commerce development." },
+  { id: "design", label: "Design & media", description: "Interface design and digital media skills." },
+  { id: "web-operations", label: "Web operations", description: "Website, domain and hosting management." },
 ];
 
 /**
@@ -68,26 +72,50 @@ const skillCategories = [
 
 /** @type {Skill[]} */
 const skills = [
-  { name: "HTML", category: "frontend", symbol: "Ht", description: "Semantic, accessible document structure." },
-  { name: "CSS", category: "frontend", symbol: "Cs", description: "Layout systems, motion and responsive design." },
-  { name: "JavaScript", category: "frontend", symbol: "Js", description: "Modern ES2023+ for interfaces and services." },
-  { name: "React", category: "frontend", symbol: "Re", description: "Component architecture and interactive UI." },
-  { name: "Next.js", category: "frontend", symbol: "Nx", description: "Full-stack React with server rendering and routing." },
-  { name: "Tailwind CSS", category: "frontend", symbol: "Tw", description: "Utility-first styling on top of design tokens." },
-  { name: "Node.js", category: "backend", symbol: "No", description: "Server runtime for APIs, tooling and services." },
-  { name: "Express.js", category: "backend", symbol: "Ex", description: "Lean, composable HTTP APIs and middleware." },
-  { name: "REST APIs", category: "backend", symbol: "Ap", description: "Resource design, versioning and integrations." },
-  { name: "Authentication", category: "backend", symbol: "Au", description: "Sessions, OAuth and secure access control." },
-  { name: "MongoDB", category: "database", symbol: "Mg", description: "Flexible document data for evolving products." },
-  { name: "PostgreSQL", category: "database", symbol: "Pg", description: "Relational modelling, indexing and query tuning." },
-  { name: "Mongoose", category: "database", symbol: "Mo", description: "Schemas, validation and models for MongoDB." },
-  { name: "Git", category: "tools", symbol: "Gt", description: "Branching strategies and a readable history." },
-  { name: "GitHub", category: "tools", symbol: "Gh", description: "Reviews, Actions and open collaboration." },
-  { name: "Vercel", category: "tools", symbol: "Vc", description: "Preview deployments and global delivery." },
-  { name: "Figma", category: "tools", symbol: "Fg", description: "Design handoff, prototyping and UI systems." },
-  { name: "Three.js", category: "creative", symbol: "Th", description: "Real-time 3D graphics and custom shaders." },
-  { name: "React Three Fiber", category: "creative", symbol: "R3", description: "Declarative 3D scenes inside React." },
-  { name: "GSAP", category: "creative", symbol: "Gs", description: "Timeline-driven motion and scroll storytelling." },
+  { name: "JavaScript", category: "frontend", symbol: "Js", description: "Building interactive web application features." },
+  { name: "TypeScript", category: "frontend", symbol: "Ts", description: "Adding static types to JavaScript applications." },
+  { name: "React.js", category: "frontend", symbol: "Re", description: "Building component-based user interfaces." },
+  { name: "Next.js", category: "frontend", symbol: "Nx", description: "Developing React applications and web experiences." },
+  { name: "Tailwind CSS", category: "frontend", symbol: "Tw", description: "Styling responsive web interfaces." },
+  { name: "Redux", category: "frontend", symbol: "Rx", description: "Managing application state in React projects." },
+  { name: "Context API", category: "frontend", symbol: "Cx", description: "Sharing state across React components." },
+  { name: "Node.js", category: "backend", symbol: "No", description: "Running JavaScript on the server." },
+  { name: "Express.js", category: "backend", symbol: "Ex", description: "Building server routes and web APIs." },
+  { name: "REST APIs", category: "backend", symbol: "API", description: "Connecting application features through APIs." },
+  { name: "JWT", category: "backend", symbol: "JW", description: "Token-based authentication workflows." },
+  { name: "OAuth", category: "backend", symbol: "OA", description: "Authentication through third-party providers." },
+  { name: "bcrypt", category: "backend", symbol: "Bc", description: "Password hashing for authentication systems." },
+  { name: "Redis", category: "backend", symbol: "Rd", description: "In-memory data storage for application workflows." },
+  { name: "BullMQ", category: "backend", symbol: "BQ", description: "Managing background jobs with Redis." },
+  { name: "MongoDB", category: "databases", symbol: "Mg", description: "Document database for application data." },
+  { name: "PostgreSQL", category: "databases", symbol: "Pg", description: "Relational database for structured data." },
+  { name: "Supabase", category: "databases", symbol: "Sb", description: "Database and backend services for web apps." },
+  { name: "Neon", category: "databases", symbol: "Ne", description: "Hosted PostgreSQL database platform." },
+  { name: "OpenAI", category: "integrations", symbol: "AI", description: "Integrating OpenAI services into applications." },
+  { name: "Alibaba Cloud AI", category: "integrations", symbol: "AC", description: "Working with Alibaba Cloud AI services." },
+  { name: "Stripe", category: "integrations", symbol: "St", description: "Payment gateway integration." },
+  { name: "Creem", category: "integrations", symbol: "Cr", description: "Payment and subscription integration." },
+  { name: "Whop", category: "integrations", symbol: "Wh", description: "Integrating Whop payment workflows." },
+  { name: "Cloudinary", category: "integrations", symbol: "Cl", description: "Managing and delivering media assets." },
+  { name: "GitHub", category: "delivery", symbol: "Gh", description: "Hosting code and collaborating on projects." },
+  { name: "Postman", category: "delivery", symbol: "Pm", description: "Testing and working with APIs." },
+  { name: "Swagger", category: "delivery", symbol: "Sw", description: "Documenting REST APIs." },
+  { name: "Vercel", category: "delivery", symbol: "Vc", description: "Deploying web applications." },
+  { name: "Netlify", category: "delivery", symbol: "Nt", description: "Deploying websites and frontend applications." },
+  { name: "Render", category: "delivery", symbol: "Rn", description: "Deploying web services and applications." },
+  { name: "Railway", category: "delivery", symbol: "Rw", description: "Deploying applications and services." },
+  { name: "Google Search Console", category: "delivery", symbol: "GSC", description: "Monitoring search visibility and indexing." },
+  { name: "IndexNow", category: "delivery", symbol: "IN", description: "Notifying search engines about updated pages." },
+  { name: "Bing Webmaster Tools", category: "delivery", symbol: "BW", description: "Reviewing site performance in Bing search." },
+  { name: "WordPress", category: "ecommerce", symbol: "WP", description: "Building and maintaining WordPress websites." },
+  { name: "Shopify", category: "ecommerce", symbol: "Sh", description: "Developing and customizing Shopify stores." },
+  { name: "E-commerce", category: "ecommerce", symbol: "EC", description: "Building and customizing online stores." },
+  { name: "Figma UI/UX", category: "design", symbol: "Fg", description: "Designing user interfaces and experiences." },
+  { name: "Graphic Design", category: "design", symbol: "GD", description: "Creating visual assets and graphic content." },
+  { name: "Video Editing", category: "design", symbol: "VE", description: "Editing video content." },
+  { name: "AI Prompt Engineering", category: "design", symbol: "PE", description: "Writing prompts for AI-powered workflows." },
+  { name: "Domain & Hosting", category: "web-operations", symbol: "DH", description: "Managing domains and web hosting." },
+  { name: "Website Maintenance", category: "web-operations", symbol: "WM", description: "Maintaining websites and troubleshooting issues." },
 ];
 
 /**
@@ -102,205 +130,137 @@ const skills = [
  * @property {string}   image         Cover image path inside /public.
  * @property {string}   imageAlt
  * @property {{src: string, alt: string, caption?: string}[]} screenshots
- * @property {string[]} technologies
+ * @property {string[]} technologies   Project focus areas shown on the site.
  * @property {string[]} features
  * @property {{challenge: string, solution: string}[]} challenges
  * @property {string}   liveUrl       "" hides the link.
  * @property {string}   githubUrl     "" hides the link.
  */
 
-/** @type {Project[]} — SAMPLE PROJECTS: replace them with your own work. */
+/** @type {Project[]} — Selected projects and contributions from Numaan's CV. */
 const projects = [
   {
-    slug: "commerce-platform",
-    title: "Commerce Platform",
-    category: "E-commerce",
-    year: "2025",
-    role: "Full stack development",
-    description:
-      "A headless storefront with instant search, a composable checkout and an operations dashboard that keeps stock in sync across channels.",
+    slug: "aifunstudio",
+    title: "AiFunStudio",
+    category: "AI content generation",
+    year: "",
+    role: "Development contribution",
+    description: "An AI content generation platform for creating images and videos.",
     overview: [
-      "The brief: a storefront that feels instant on any device, and one calm place for the operations team to manage products, orders and inventory.",
-      "The front end is a statically generated Next.js site with on-demand revalidation. It talks to a Node.js API and a PostgreSQL catalogue modelled around real merchandising workflows.",
+      "AiFunStudio is an AI-powered platform for generating image and video content.",
+      "My contribution included image and video generation features, subscription checkout, and workflows for allocating credits.",
     ],
     image: "/images/projects/commerce-platform/cover.svg",
-    imageAlt: "Commerce Platform storefront with a product grid and search bar",
+    imageAlt: "Illustrative placeholder for AiFunStudio; project screenshots will be added.",
     screenshots: [
       {
         src: "/images/projects/commerce-platform/screen-1.svg",
-        alt: "Product detail view with gallery and purchase panel",
-        caption: "Product detail with a composable purchase panel",
+        alt: "Illustrative placeholder artwork for AiFunStudio.",
+        caption: "Illustrative placeholder",
       },
       {
         src: "/images/projects/commerce-platform/screen-2.svg",
-        alt: "Operations dashboard with stock levels per channel",
-        caption: "Operations dashboard with per-channel stock",
+        alt: "Illustrative placeholder artwork for AiFunStudio.",
+        caption: "Illustrative placeholder",
       },
     ],
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    features: [
-      "Instant, typo-tolerant product search",
-      "Composable checkout with saved carts",
-      "Role-based operations dashboard",
-      "Inventory sync across sales channels",
-    ],
-    challenges: [
-      {
-        challenge: "Catalogue pages had to stay fast as the product count grew.",
-        solution:
-          "Static generation with on-demand revalidation, responsive images and route-level code splitting kept every page light.",
-      },
-      {
-        challenge: "Stock levels drifted between channels during traffic peaks.",
-        solution:
-          "An event-driven sync job with idempotent updates, plus a reconciliation report the operations team can act on.",
-      },
-    ],
-    liveUrl: "",
+    technologies: ["AI image generation", "AI video generation", "Subscription checkout", "Credit allocation"],
+    features: ["AI image generation", "AI video generation", "Subscription checkout", "Credit allocation workflows"],
+    challenges: [],
+    liveUrl: "https://aifunstudio.com",
     githubUrl: "",
   },
   {
-    slug: "analytics-dashboard",
-    title: "Analytics Dashboard",
-    category: "SaaS · Data visualisation",
-    year: "2025",
-    role: "Frontend architecture & API",
-    description:
-      "A real-time analytics workspace that turns raw event streams into dashboards teams can explore, filter and share.",
+    slug: "rankonpilot",
+    title: "RankOnPilot",
+    category: "AI SEO & content automation",
+    year: "",
+    role: "Development contribution",
+    description: "An AI-powered platform for SEO workflows and content automation.",
     overview: [
-      "Teams needed answers from their product data without waiting on an analyst. The workspace lets anyone compose dashboards from saved queries and share them with a link.",
-      "A React front end renders thousands of data points smoothly, while an Express.js API aggregates events stored in MongoDB into fast, cacheable summaries.",
+      "RankOnPilot helps automate SEO and content workflows.",
+      "The platform includes keyword research, automated blog generation, scheduled publishing, and webhook integrations.",
     ],
     image: "/images/projects/analytics-dashboard/cover.svg",
-    imageAlt: "Analytics Dashboard with KPI tiles, a line chart and a bar chart",
+    imageAlt: "Illustrative placeholder for RankOnPilot; project screenshots will be added.",
     screenshots: [
       {
         src: "/images/projects/analytics-dashboard/screen-1.svg",
-        alt: "Funnel report comparing conversion between steps",
-        caption: "Funnel reports with step-by-step conversion",
+        alt: "Illustrative placeholder artwork for RankOnPilot.",
+        caption: "Illustrative placeholder",
       },
       {
         src: "/images/projects/analytics-dashboard/screen-2.svg",
-        alt: "Dashboard builder with draggable widgets",
-        caption: "A dashboard builder with reusable widgets",
+        alt: "Illustrative placeholder artwork for RankOnPilot.",
+        caption: "Illustrative placeholder",
       },
     ],
-    technologies: ["React", "Express.js", "MongoDB", "Mongoose"],
-    features: [
-      "Live dashboards with shareable links",
-      "Saved queries and reusable widgets",
-      "Funnel and retention reports",
-      "Granular workspace permissions",
-    ],
-    challenges: [
-      {
-        challenge: "Charts became sluggish with large, frequently updating datasets.",
-        solution:
-          "Pre-aggregated summaries on the API, windowed rendering and memoised chart layers kept interactions responsive.",
-      },
-      {
-        challenge: "Different teams needed different levels of access to the same data.",
-        solution:
-          "A role and workspace permission model enforced in API middleware, mirrored in the interface.",
-      },
-    ],
-    liveUrl: "",
+    technologies: ["Keyword research", "AI blog generation", "Scheduled publishing", "Webhooks"],
+    features: ["Keyword research", "Automated blog generation", "Scheduled publishing", "Webhook integrations"],
+    challenges: [],
+    liveUrl: "https://rankonpilot.com",
     githubUrl: "",
   },
   {
-    slug: "studio-website",
-    title: "Studio Website",
-    category: "Creative development",
-    year: "2024",
-    role: "Creative development",
-    description:
-      "An immersive marketing site where real-time 3D, scroll-driven storytelling and editorial typography carry the brand.",
+    slug: "ai-soulmate-drawings",
+    title: "AI Soulmate Drawings",
+    category: "AI image generation & chat",
+    year: "",
+    role: "Development contribution",
+    description: "An AI-powered platform for personalized soulmate images and interactive chat.",
     overview: [
-      "A creative studio wanted a site that feels like their work: cinematic, tactile and fast. The experience is built around a single WebGL scene that evolves as visitors scroll.",
-      "Three.js and React Three Fiber render the scene, GSAP choreographs the story, and every piece of copy stays crawlable, accessible HTML.",
+      "AI Soulmate Drawings creates personalized soulmate images and offers an interactive AI chat experience.",
+      "My contribution involved AI image generation, interactive chat, and personalized digital experiences.",
     ],
     image: "/images/projects/studio-website/cover.svg",
-    imageAlt: "Studio Website hero with a large 3D sphere and bold typography",
+    imageAlt: "Illustrative placeholder for AI Soulmate Drawings; project screenshots will be added.",
     screenshots: [
       {
         src: "/images/projects/studio-website/screen-1.svg",
-        alt: "Case study page with large imagery and editorial layout",
-        caption: "Editorial case-study layouts",
+        alt: "Illustrative placeholder artwork for AI Soulmate Drawings.",
+        caption: "Illustrative placeholder",
       },
       {
         src: "/images/projects/studio-website/screen-2.svg",
-        alt: "Services section with interactive 3D cards",
-        caption: "Interactive service cards with depth",
+        alt: "Illustrative placeholder artwork for AI Soulmate Drawings.",
+        caption: "Illustrative placeholder",
       },
     ],
-    technologies: ["Next.js", "Three.js", "React Three Fiber", "GSAP"],
-    features: [
-      "One continuous WebGL scene across the page",
-      "Scroll-choreographed storytelling",
-      "Adaptive quality for low-power devices",
-      "Accessible HTML for every piece of copy",
-    ],
-    challenges: [
-      {
-        challenge: "The 3D scene had to stay smooth on mid-range phones.",
-        solution:
-          "Quality tiers, capped pixel ratio, instanced geometry and visibility-aware rendering kept frame times stable.",
-      },
-      {
-        challenge: "Scroll animation risked fighting the browser's native scrolling.",
-        solution:
-          "Smooth scrolling layered on native scroll, with scrubbed timelines instead of hijacked input.",
-      },
-    ],
-    liveUrl: "",
+    technologies: ["AI image generation", "Interactive AI chat", "Personalized experiences"],
+    features: ["Personalized soulmate image generation", "Interactive AI chat", "Customized digital experiences"],
+    challenges: [],
+    liveUrl: "https://aisoulmatedrawings.com",
     githubUrl: "",
   },
   {
-    slug: "collaboration-suite",
-    title: "Collaboration Suite",
-    category: "Productivity",
-    year: "2024",
-    role: "Full stack development",
-    description:
-      "A collaborative workspace with role-based access, live presence and an API designed for third-party integrations.",
+    slug: "foreign-air-travel",
+    title: "Foreign Air Travel",
+    category: "Travel booking & management",
+    year: "",
+    role: "Development contribution",
+    description: "A travel platform for airline bookings, group travel, packages, and booking management.",
     overview: [
-      "Distributed teams needed one place to plan work, discuss it and see who is working on what — without juggling five tools.",
-      "Boards, threads and presence share one Next.js codebase. A Node.js API with PostgreSQL handles permissions and exposes a documented REST interface for integrations.",
+      "Foreign Air Travel provides online travel booking and management services.",
+      "The platform supports airline ticket reservations, group bookings, travel packages, and booking management.",
     ],
     image: "/images/projects/collaboration-suite/cover.svg",
-    imageAlt: "Collaboration Suite board with task columns and team avatars",
+    imageAlt: "Illustrative placeholder for Foreign Air Travel; project screenshots will be added.",
     screenshots: [
       {
         src: "/images/projects/collaboration-suite/screen-1.svg",
-        alt: "Discussion thread next to a task detail panel",
-        caption: "Threads that live next to the work",
+        alt: "Illustrative placeholder artwork for Foreign Air Travel.",
+        caption: "Illustrative placeholder",
       },
       {
         src: "/images/projects/collaboration-suite/screen-2.svg",
-        alt: "Workspace settings with roles and permissions",
-        caption: "Roles and permissions per workspace",
+        alt: "Illustrative placeholder artwork for Foreign Air Travel.",
+        caption: "Illustrative placeholder",
       },
     ],
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "Authentication"],
-    features: [
-      "Boards, timelines and threaded discussions",
-      "Live presence and activity feed",
-      "Single sign-on and role-based access",
-      "Documented REST API with webhooks",
-    ],
-    challenges: [
-      {
-        challenge: "Permissions had to be consistent across the app and the public API.",
-        solution:
-          "One policy layer shared by route handlers and API endpoints, covered by integration tests.",
-      },
-      {
-        challenge: "Presence updates created noisy, expensive re-renders.",
-        solution:
-          "Batched presence events and isolated subscriptions so only the affected components update.",
-      },
-    ],
-    liveUrl: "",
+    technologies: ["Airline reservations", "Group bookings", "Travel packages", "Booking management"],
+    features: ["Airline ticket reservations", "Group bookings", "Travel packages", "Booking management"],
+    challenges: [],
+    liveUrl: "https://foreignairtravel.com",
     githubUrl: "",
   },
 ];
@@ -310,7 +270,7 @@ const projects = [
 export const portfolio = {
   site: {
     /** Production URL — used for canonical links, sitemap and Open Graph. NEXT_PUBLIC_SITE_URL overrides it. */
-    url: "https://your-domain.com",
+    url: "https://numaan-ali.vercel.app",
     name: person.name,
     brandName: person.name,
     initials: person.initials,
@@ -329,15 +289,20 @@ export const portfolio = {
     /** Used for inner pages: "%s" is replaced with the page title. */
     titleTemplate: `%s — ${person.name}`,
     description:
-      "Full stack developer crafting immersive digital products, scalable applications and remarkable web experiences with React, Next.js and Node.js.",
+      "Numaan Ali is a full stack developer in Lahore, Pakistan, building web applications with React.js, Next.js and Node.js, including AI integrations, payment workflows and REST APIs.",
     keywords: [
       "Full Stack Developer",
+      "MERN Stack Developer",
       "Next.js Developer",
       "React Developer",
       "Node.js Developer",
-      "Creative Developer",
-      "Three.js",
-      "Web Development",
+      "TypeScript Developer",
+      "AI Integrations",
+      "REST API Development",
+      "E-commerce Development",
+      "Shopify Developer",
+      "Technical SEO",
+      "Lahore Pakistan",
     ],
     /** Optional custom social image inside /public (1200×630). Leave "" to use the generated one. */
     ogImage: "",
@@ -363,7 +328,7 @@ export const portfolio = {
   },
 
   intro: {
-    lines: ["Initializing experience", "Entering my universe"],
+    lines: ["Numaan Ali", "Full Stack Developer"],
     skip: "Skip intro",
     /** Labels for the real loading milestones shown during the intro. */
     steps: {
@@ -394,39 +359,44 @@ export const portfolio = {
   hero: {
     greeting: "Hello, I'm",
     name: person.name,
-    heading: ["Building digital", "*experiences*", "beyond the ordinary."],
+    heading: ["Full Stack Developer", "building useful", "*web applications.*"],
     description:
-      "Full Stack Developer crafting immersive digital products, scalable applications, and remarkable web experiences.",
-    primaryCTA: { label: "Explore My Work", href: "#projects" },
+      "I build and maintain web applications with React.js, Next.js and Node.js, including REST APIs, authentication, AI integrations and payment workflows.",
+    primaryCTA: { label: "View my work", href: "#projects" },
     /** The button is shown only when this file exists inside /public. */
     secondaryCTA: { label: "Download Resume", href: "/resume.pdf" },
     details: [
       { label: "Role", value: person.role },
       { label: "Based in", value: person.location },
+      { label: "Phone", value: person.phone },
     ],
     socialLabel: "Find me on",
     scrollLabel: "Scroll",
   },
 
   about: {
-    eyebrow: "The person behind the code",
-    heading: ["More than just", "lines of *code.*"],
+    eyebrow: "About me",
+    heading: ["Building practical", "web *applications.*"],
     lead:
-      "I'm a full stack developer who enjoys the whole journey — from the first sketch of an interface to the database query that powers it.",
+      "I'm a full stack developer with experience building and maintaining web applications using React.js, Next.js and Node.js.",
     paragraphs: [
-      "I build web applications with React and Next.js on the front end, Node.js and Express.js on the back end, and MongoDB or PostgreSQL data layers modelled to grow with the product.",
-      "Good software should feel effortless. I care about clean architecture, accessible and responsive interfaces, fast load times and the small interaction details that make people trust a product.",
+      "My work includes responsive user interfaces, REST APIs, authentication, database management, AI service integrations and payment workflows.",
+      "I also work with TypeScript, PostgreSQL, MongoDB, Redis, Shopify, WordPress and technical SEO tools. I aim to make web products clear, reliable and easy to use.",
     ],
-    expertiseHeading: "What I work on",
+    expertiseHeading: "Areas of work",
     expertise: [
-      "Full Stack Development",
-      "React & Next.js",
+      "Full-stack web development",
+      "React.js & Next.js",
       "Node.js & Express.js",
-      "REST API Development",
-      "Database Architecture",
-      "Modern UI Implementation",
-      "Application Performance",
-      "Scalable Web Experiences",
+      "REST APIs & authentication",
+      "AI service integrations",
+      "Payment & subscription workflows",
+      "Database management",
+      "Responsive interface development",
+      "Shopify & e-commerce",
+      "WordPress development",
+      "Technical SEO",
+      "Website maintenance",
     ],
     /** Set to "" to show a monogram composition instead of a photo. */
     image: "/images/profile/numaan-ali.png",
@@ -442,169 +412,147 @@ export const portfolio = {
   stats: [
     { label: "Years of experience", value: null, suffix: "+" },
     { label: "Completed projects", value: null, suffix: "+" },
-    { label: "Technologies in my toolkit", value: skills.length, suffix: "" },
+    { label: "Technologies in my toolkit", value: null, suffix: "" },
     { label: "Client collaborations", value: null, suffix: "+" },
   ],
 
   skillsSection: {
     eyebrow: "Skills & technologies",
-    heading: ["The technology", "behind the *magic.*"],
-    description: "A carefully selected toolkit for building powerful digital experiences.",
-    hint: "Hover, focus or tap a technology to inspect it.",
-    panelLabel: "Selected technology",
+    heading: ["Tools I use", "to build *web products.*"],
+    description: "Languages, frameworks, services and tools from my day-to-day development work.",
+    hint: "Select a skill to see a short description.",
+    panelLabel: "Selected skill",
   },
   skillCategories,
   skills,
 
   projectsSection: {
-    eyebrow: "Featured projects",
-    heading: ["Selected work.", "*Built to impress.*"],
-    description:
-      "A few products and experiences, each a balance of engineering quality and visual craft.",
-    viewProject: "View case study",
-    liveLabel: "Live site",
-    sourceLabel: "Source",
-    stackLabel: "Stack",
+    eyebrow: "Selected projects",
+    heading: ["Products I've", "*worked on.*"],
+    description: "A selection of platforms I've contributed to, with a summary of their key features.",
+    viewProject: "Project details",
+    liveLabel: "Visit website",
+    sourceLabel: "Source code",
+    stackLabel: "Project focus",
   },
   projects,
 
   experienceSection: {
-    eyebrow: "Experience & career",
-    heading: ["The journey", "*so far.*"],
-    description: "Roles, teams and products that shaped how I work.",
+    eyebrow: "Professional experience",
+    heading: ["Work &", "*education.*"],
+    description: "My development experience and computer science education.",
     responsibilitiesLabel: "Responsibilities",
     technologiesLabel: "Technologies",
     educationHeading: "Education",
   },
-  /** SAMPLE ENTRIES — replace with your real roles. */
   experience: [
     {
-      id: "role-1",
-      company: "Company Name",
-      position: "Full Stack Developer",
-      duration: "2024 — Present",
-      employmentType: "Full-time",
-      location: "Remote",
-      description:
-        "Building and maintaining customer-facing web applications end to end, from interface architecture to the APIs and data models behind them.",
+      id: "devsrank",
+      company: "DevsRank (Pvt. Ltd.)",
+      position: "MERN Stack Developer",
+      duration: "Sep 2025 — Present",
+      employmentType: "",
+      location: "Faisalabad, Pakistan",
+      description: "Develop and maintain full-stack web applications using React.js, Next.js and Node.js.",
       responsibilities: [
-        "Lead feature development across a Next.js front end and Node.js services.",
-        "Design REST endpoints and database schemas with performance in mind.",
-        "Review pull requests and keep the codebase consistent and well tested.",
+        "Build REST API functionality and integrate third-party AI services and payment gateways.",
+        "Implement user authentication workflows and manage application data.",
+        "Develop responsive interfaces and maintain functionality across frontend and backend.",
       ],
-      technologies: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+      technologies: ["React.js", "Next.js", "Node.js", "REST APIs", "AI integrations", "Payment gateways"],
     },
     {
-      id: "role-2",
-      company: "Agency Name",
-      position: "Frontend Developer",
-      duration: "2022 — 2024",
-      employmentType: "Full-time",
-      location: "Hybrid",
-      description:
-        "Delivered marketing sites and web apps for a range of clients, translating design systems into fast, accessible interfaces.",
+      id: "iderux",
+      company: "Iderux",
+      position: "Front-End Developer Intern",
+      duration: "May 2025 — Aug 2025",
+      employmentType: "Internship",
+      location: "Lahore, Pakistan",
+      description: "Built responsive web interfaces and improved website layouts using React.js, Next.js and Tailwind CSS.",
       responsibilities: [
-        "Turned Figma designs into reusable, responsive React components.",
-        "Built interactive and animated experiences with GSAP and Three.js.",
-        "Improved Core Web Vitals and accessibility across client projects.",
+        "Built responsive interfaces with React.js, Next.js and Tailwind CSS.",
+        "Resolved user interface issues and refined page layouts to improve usability.",
       ],
-      technologies: ["React", "GSAP", "Three.js", "Figma"],
-    },
-    {
-      id: "role-3",
-      company: "Freelance",
-      position: "Web Developer",
-      duration: "2021 — 2022",
-      employmentType: "Contract",
-      location: "Remote",
-      description:
-        "Partnered with small businesses to plan, design and ship websites and lightweight web applications.",
-      responsibilities: [
-        "Scoped projects with clients and translated goals into technical plans.",
-        "Built and deployed full-stack sites with Express.js and MongoDB.",
-      ],
-      technologies: ["JavaScript", "Express.js", "MongoDB", "Vercel"],
+      technologies: ["React.js", "Next.js", "Tailwind CSS"],
     },
   ],
-  /** SAMPLE ENTRIES — replace with your education or certifications. */
   education: [
     {
-      id: "edu-1",
-      institution: "University Name",
-      degree: "Bachelor's Degree, Field of Study",
-      duration: "2017 — 2021",
-      description: "Foundations in algorithms, data structures, databases and software engineering.",
-    },
-    {
-      id: "edu-2",
-      institution: "Certification Provider",
-      degree: "Professional Certificate Name",
-      duration: "2022",
-      description: "Focused coursework on modern web architecture and cloud deployment.",
+      id: "lahore-leads-university",
+      institution: "Lahore Leads University",
+      degree: "BS Computer Science",
+      duration: "Nov 2021 — May 2025",
+      description: "Lahore, Pakistan",
     },
   ],
 
   processSection: {
-    eyebrow: "Creative process",
-    heading: ["From idea", "to *experience.*"],
-    description: "A clear, collaborative workflow — so every project moves from first conversation to launch with confidence.",
-    deliverableLabel: "Outcome",
+    eyebrow: "How I work",
+    heading: ["A clear path", "from idea to *launch.*"],
+    description: "A practical workflow for understanding requirements, building features and preparing a web project for release.",
+    deliverableLabel: "Output",
   },
   process: [
     {
       number: "01",
-      title: "Discover",
-      description: "Understand project requirements, goals and user needs.",
-      details: ["Stakeholder conversations", "User & market research", "Technical discovery"],
-      deliverable: "A shared brief and roadmap",
+      title: "Understand",
+      description: "Clarify the purpose, requirements and scope of the project.",
+      details: ["Project goals", "Required features", "Technical requirements"],
+      deliverable: "A clear project scope",
     },
     {
       number: "02",
-      title: "Design",
-      description: "Create thoughtful structures, layouts and interfaces.",
-      details: ["Information architecture", "Wireframes & prototypes", "Design-system foundations"],
-      deliverable: "Validated, buildable designs",
+      title: "Plan",
+      description: "Break the requirements into a practical implementation plan.",
+      details: ["User flows", "Page structure", "Feature priorities"],
+      deliverable: "An implementation plan",
     },
     {
       number: "03",
       title: "Develop",
-      description: "Build scalable applications using modern technologies.",
-      details: ["Component-driven front end", "APIs & data modelling", "Automated checks & CI"],
-      deliverable: "A production-ready application",
+      description: "Build the frontend and backend features needed for the project.",
+      details: ["Responsive interfaces", "APIs and integrations", "Database workflows"],
+      deliverable: "Working application features",
     },
     {
       number: "04",
-      title: "Refine",
-      description: "Test, optimise, polish and deliver.",
-      details: ["Performance & accessibility audits", "Cross-device QA", "Launch & iteration"],
-      deliverable: "A polished, measurable launch",
+      title: "Test & deliver",
+      description: "Check the application, address issues and prepare it for release.",
+      details: ["Test key workflows", "Resolve interface issues", "Prepare deployment"],
+      deliverable: "A tested release",
     },
   ],
 
   contact: {
-    eyebrow: "Let's build something amazing",
-    heading: ["Have something", "*amazing* in mind?"],
-    description: "Let's turn your next big idea into an extraordinary digital experience.",
+    eyebrow: "Get in touch",
+    heading: ["Have a web project", "in *mind?*"],
+    description: "Contact me to discuss a web application, AI integration, e-commerce project or website update.",
     email: person.email,
     emailLabel: "Email",
-    socialLabel: "Elsewhere",
+    socialLabel: "Social profiles",
+    phone: person.phone,
+    phoneLabel: "Phone",
     locationLabel: "Location",
     location: person.location,
     cta: { label: "Start a project", href: "#contact-form" },
     form: {
       heading: "Tell me about your project",
       fields: {
-        name: { label: "Full Name", placeholder: "Jane Doe" },
-        email: { label: "Email Address", placeholder: "jane@company.com" },
+        name: { label: "Full Name", placeholder: "Your name" },
+        email: { label: "Email Address", placeholder: "you@example.com" },
         projectType: {
           label: "Project Type",
           placeholder: "Select a project type",
           options: [
             "Website",
             "Web application",
-            "E-commerce",
-            "3D / interactive experience",
-            "Consulting",
+            "AI integration",
+            "Payments or subscriptions",
+            "Shopify or e-commerce",
+            "AI content generation",
+            "WordPress website",
+            "Website maintenance or technical SEO",
+            "UI/UX or graphic design",
             "Something else",
           ],
         },
@@ -650,8 +598,8 @@ export const portfolio = {
   ],
 
   footer: {
-    statement: ["Let's create", "something *extraordinary.*"],
-    tagline: "Creating extraordinary digital experiences.",
+    statement: ["Let's build", "a useful web *product.*"],
+    tagline: "Full stack development for web applications and digital products.",
     navigationHeading: "Navigate",
     projectsHeading: "Selected work",
     connectHeading: "Connect",
@@ -664,11 +612,11 @@ export const portfolio = {
     backLabel: "Back to projects",
     overviewLabel: "Overview",
     roleLabel: "Role",
-    yearLabel: "Year",
+    yearLabel: "Project timeline",
     categoryLabel: "Category",
-    stackLabel: "Technologies",
+    stackLabel: "Project focus",
     featuresLabel: "Key features",
-    screenshotsLabel: "Screens",
+    screenshotsLabel: "Project previews",
     challengesLabel: "Challenges & solutions",
     challengeLabel: "Challenge",
     solutionLabel: "Solution",
@@ -679,14 +627,14 @@ export const portfolio = {
 
   notFound: {
     code: "404",
-    title: "Lost in space.",
-    description: "The page you were looking for drifted out of orbit.",
+    title: "Page not found",
+    description: "The page you're looking for may have moved or no longer exists.",
     cta: "Return home",
   },
 
   errorPage: {
-    title: "Something went off course.",
-    description: "An unexpected error interrupted this page. Try again, or head back home.",
+    title: "Something went wrong",
+    description: "An unexpected error interrupted this page. Please try again or return to the home page.",
     retry: "Try again",
     home: "Return home",
   },
