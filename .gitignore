@@ -20,11 +20,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 # env files (keep the example)
-.env
 .env*.local
-.env.development
-.env.production
 .env.example
 
 # vercel
 .vercel
+config.bat
