@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/animations";
 import { motionConfig } from "@/config/motion";
 import { useAnimation } from "@/components/providers/AnimationProvider";
@@ -16,6 +17,7 @@ const SmoothScrollContext = createContext(null);
  */
 export function SmoothScrollProvider({ children }) {
   const { reducedMotion } = useAnimation();
+  const pathname = usePathname();
   const lenisRef = useRef(null);
 
   useEffect(() => {
@@ -120,7 +122,7 @@ export function SmoothScrollProvider({ children }) {
   }, [api]);
 
   useEffect(() => {
-    if (window.location.pathname !== "/") return undefined;
+    if (pathname !== "/") return undefined;
 
     const legacyHash = window.location.hash;
     const sectionId =
@@ -133,9 +135,15 @@ export function SmoothScrollProvider({ children }) {
       window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
     }
 
-    const frame = requestAnimationFrame(() => {
+    let frame = 0;
+    let attempts = 0;
+    const scrollWhenReady = () => {
       const section = document.getElementById(sectionId);
-      if (!section) return;
+      if (!section) {
+        attempts += 1;
+        if (attempts < 120) frame = requestAnimationFrame(scrollWhenReady);
+        return;
+      }
       api.start();
       api.scrollTo(section, {
         onComplete: () => {
@@ -143,9 +151,10 @@ export function SmoothScrollProvider({ children }) {
           section.focus({ preventScroll: true });
         },
       });
-    });
+    };
+    frame = requestAnimationFrame(scrollWhenReady);
     return () => cancelAnimationFrame(frame);
-  }, [api]);
+  }, [api, pathname]);
 
   return <SmoothScrollContext.Provider value={api}>{children}</SmoothScrollContext.Provider>;
 }
